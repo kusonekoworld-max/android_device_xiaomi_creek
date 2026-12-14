@@ -1,0 +1,15 @@
+# Platform harus didefinisikan sebelum inherit apapun (QCOM common)
+TARGET_BOARD_PLATFORM := bengal
+
+# Inherit device configuration
+$(call inherit-product, device/xiaomi/creek/device.mk)
+
+# Inherit AOSPA common
+$(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
+
+PRODUCT_NAME := aospa_creek
+PRODUCT_DEVICE := creek
+PRODUCT_BRAND := Xiaomi
+PRODUCT_MODEL := creek
+PRODUCT_MANUFACTURER := Xiaomi
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi

@@ -1,0 +1,5 @@
+type vendor_fingerprint_device, dev_type;
+type lirc_device, dev_type;
+type vendor_nicmd, domain;
+type vendor_nicmd_exec, exec_type, vendor_file_type, file_type;
+type vendor_nicmd_socket, file_type;
