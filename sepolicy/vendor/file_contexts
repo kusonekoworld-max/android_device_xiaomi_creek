@@ -53,3 +53,6 @@
 /vendor/lib64/libmialgoengine\.so u:object_r:vendor_public_lib_file:s0
 
 # Xiaomi MiSys HAL services
+
+# Mesa Turnip Vulkan driver (KGSL backend)
+/(vendor|system/vendor)/lib(64)?/hw/vulkan\.freedreno\.so      u:object_r:same_process_hal_file:s0

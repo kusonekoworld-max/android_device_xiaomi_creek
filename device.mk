@@ -735,3 +735,17 @@ PRODUCT_COPY_FILES += \
 
 DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/configs/vintf/vendor.xiaomi.hardware.misys.common.xml
+
+# Mesa Turnip (freedreno Vulkan) for Adreno 610 over the stock msm_kgsl driver.
+# The stock Qualcomm driver (vulkan.adreno.so) stays the default. Turnip is
+# always installed and selected at build time with TARGET_VULKAN_DRIVER=freedreno
+# (the Vulkan loader reads ro.hardware.vulkan, which is read-only, so there is
+# no runtime switch).
+PRODUCT_PACKAGES += \
+    vulkan.freedreno
+
+TARGET_VULKAN_DRIVER ?= adreno
+ifneq ($(filter adreno freedreno,$(TARGET_VULKAN_DRIVER)),$(TARGET_VULKAN_DRIVER))
+$(error TARGET_VULKAN_DRIVER must be adreno or freedreno, got '$(TARGET_VULKAN_DRIVER)')
+endif
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.vulkan=$(TARGET_VULKAN_DRIVER)
