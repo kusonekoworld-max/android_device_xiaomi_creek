@@ -56,3 +56,10 @@
 
 # Mesa Turnip Vulkan driver (KGSL backend)
 /(vendor|system/vendor)/lib(64)?/hw/vulkan\.freedreno\.so      u:object_r:same_process_hal_file:s0
+
+# Mesa freedreno graphics stack (KGSL backend)
+/(vendor|system/vendor)/lib(64)?/egl/libgallium_dri\.so           u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/egl/libEGL_freedreno\.so          u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/egl/libGLESv1_CM_freedreno\.so    u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/egl/libGLESv2_freedreno\.so       u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/hw/vulkan\.freedreno\.so          u:object_r:same_process_hal_file:s0

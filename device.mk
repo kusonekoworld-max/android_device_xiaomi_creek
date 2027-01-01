@@ -736,16 +736,24 @@ PRODUCT_COPY_FILES += \
 DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/configs/vintf/vendor.xiaomi.hardware.misys.common.xml
 
-# Mesa Turnip (freedreno Vulkan) for Adreno 610 over the stock msm_kgsl driver.
-# The stock Qualcomm driver (vulkan.adreno.so) stays the default. Turnip is
-# always installed and selected at build time with TARGET_VULKAN_DRIVER=freedreno
-# (the Vulkan loader reads ro.hardware.vulkan, which is read-only, so there is
-# no runtime switch).
-PRODUCT_PACKAGES += \
-    vulkan.freedreno
-
-TARGET_VULKAN_DRIVER ?= adreno
-ifneq ($(filter adreno freedreno,$(TARGET_VULKAN_DRIVER)),$(TARGET_VULKAN_DRIVER))
-$(error TARGET_VULKAN_DRIVER must be adreno or freedreno, got '$(TARGET_VULKAN_DRIVER)')
+# Mesa freedreno graphics stack for Adreno 610 over the stock msm_kgsl driver.
+# Built from lfdevs/mesa-for-android-container dev/adreno-main (Mesa 27.0.0-devel,
+# freedreno-kmds=kgsl, Gallium freedreno + zink + Turnip). The stock Qualcomm
+# libEGL_adreno/libGLESv2_adreno/vulkan.adreno stay the default; select the Mesa
+# stack at build time with TARGET_GFX_DRIVER=freedreno:
+#   ro.hardware.egl / ro.hardware.vulkan are read-only, so there is no runtime switch.
+TARGET_GFX_DRIVER ?= adreno
+ifneq ($(filter adreno freedreno,$(TARGET_GFX_DRIVER)),$(TARGET_GFX_DRIVER))
+$(error TARGET_GFX_DRIVER must be adreno or freedreno, got '$(TARGET_GFX_DRIVER)')
 endif
-PRODUCT_VENDOR_PROPERTIES += ro.hardware.vulkan=$(TARGET_VULKAN_DRIVER)
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=$(TARGET_GFX_DRIVER)
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.vulkan=$(TARGET_GFX_DRIVER)
+ifeq ($(TARGET_GFX_DRIVER),freedreno)
+# Mesa KGSL winsys: libgallium_dri.so + EGL/GLES drivers + Turnip as the Vulkan HAL.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/gg/vendor/lib64/egl/libEGL_freedreno.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libEGL_freedreno.so \
+    $(LOCAL_PATH)/gg/vendor/lib64/egl/libGLESv1_CM_freedreno.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLESv1_CM_freedreno.so \
+    $(LOCAL_PATH)/gg/vendor/lib64/egl/libGLESv2_freedreno.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLESv2_freedreno.so \
+    $(LOCAL_PATH)/gg/vendor/lib64/egl/libgallium_dri.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libgallium_dri.so \
+    $(LOCAL_PATH)/gg/vendor/lib64/hw/libvulkan_freedreno.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/vulkan.freedreno.so
+endif

@@ -212,7 +212,6 @@ vendor.gatekeeper.is_security_level_spu=0
 # Graphics
 debug.renderengine.backend=skiagl
 graphics.gpu.profiler.support=true
-ro.hardware.egl=adreno
 ro.opengles.version=196610
 
 # Keystore
